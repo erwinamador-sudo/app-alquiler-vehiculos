@@ -1,0 +1,67 @@
+<div class="py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Historial de alquileres</h2>
+    <a routerLink="/registro" class="btn btn-primary btn-sm">+ Nuevo alquiler</a>
+  </div>
+
+  <div class="card p-3 mb-4 shadow-sm">
+    <div class="row g-2">
+      <div class="col-12 col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar por cliente o vehículo..."
+          [(ngModel)]="busquedaCliente" />
+      </div>
+      <div class="col-12 col-md-6">
+        <select class="form-select" [(ngModel)]="estadoFiltro">
+          <option value="TODOS">Todos los estados</option>
+          <option value="ACTIVO">ACTIVO</option>
+          <option value="DEVUELTO">DEVUELTO</option>
+          <option value="CANCELADO">CANCELADO</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  @if (alquileresFiltrados.length === 0) {
+    <div class="alert alert-info">No hay alquileres registrados con esos criterios.</div>
+  } @else {
+    <div class="table-responsive shadow-sm">
+      <table class="table table-hover table-bordered align-middle bg-white mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Vehículo</th>
+            <th>Fecha</th>
+            <th>Días</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of alquileresFiltrados; track item.id) {
+            <tr>
+              <td>{{ item.id }}</td>
+              <td>{{ item.cliente }}</td>
+              <td>{{ item.vehiculoDescripcion }}</td>
+              <td>{{ item.fechaRegistro | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ item.dias }}</td>
+              <td>{{ item.total | currency:'BOB ':'symbol':'1.2-2' }}</td>
+              <td>
+                <span class="badge" [ngClass]="claseEstado(item.estado)">{{ item.estado }}</span>
+              </td>
+              <td>
+                <a [routerLink]="['/alquileres', item.id]" class="btn btn-sm btn-outline-primary">
+                  Ver detalle
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

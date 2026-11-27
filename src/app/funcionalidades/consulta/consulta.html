@@ -1,0 +1,50 @@
+<div class="py-3">
+  <h2 class="mb-3">Flota de vehículos</h2>
+
+  <div class="card p-3 mb-4 shadow-sm">
+    <div class="row g-2 align-items-center">
+      <div class="col-12 col-md-5">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar por marca, modelo o placa..."
+          [(ngModel)]="textoBusqueda" />
+      </div>
+
+      <div class="col-12 col-md-4">
+        <select class="form-select" [(ngModel)]="categoriaSeleccionada">
+          <option value="TODAS">Todas las categorías</option>
+          <option value="SUV">SUV</option>
+          <option value="Sedán">Sedán</option>
+          <option value="Camioneta">Camioneta</option>
+          <option value="Compacto">Compacto</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="form-check">
+          <input
+            id="chkDisp"
+            type="checkbox"
+            class="form-check-input"
+            [(ngModel)]="soloDisponibles" />
+          <label class="form-check-label" for="chkDisp">Solo disponibles</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (vehiculosFiltrados.length === 0) {
+    <div class="alert alert-warning">No se encontraron vehículos con esos filtros.</div>
+  } @else {
+    <div class="row g-3">
+      @for (item of vehiculosFiltrados; track item.id) {
+        <div class="col-12 col-sm-6 col-lg-3">
+          <app-tarjeta-vehiculo
+            [vehiculo]="item"
+            (alquilar)="irARegistroConVehiculo($event)" />
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,44 @@
+<div class="py-4">
+  <div class="p-4 p-md-5 mb-4 bg-light rounded-3 border shadow-sm">
+    <h1 class="display-6 fw-bold mb-2">Sistema de Alquiler de Vehículos</h1>
+    <p class="text-muted mb-4">
+      Consulta la flota disponible, registra nuevos alquileres con control de disponibilidad, revisa el historial y gestiona devoluciones o cancelaciones.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/vehiculos" class="btn btn-primary">Ver vehículos</a>
+      <a routerLink="/registro" class="btn btn-success">Registrar alquiler</a>
+      <a routerLink="/historial" class="btn btn-outline-dark">Ver historial</a>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Unidades disponibles</div>
+          <div class="fs-3 fw-bold text-success mt-1">{{ totalUnidadesDisponibles | number }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Alquileres activos</div>
+          <div class="fs-3 fw-bold text-primary mt-1">{{ alquileresActivos | number }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Monto registrado (vigente/devuelto)</div>
+          <div class="fs-3 fw-bold text-dark mt-1">
+            {{ ingresosAcumulados | currency:'BOB ':'symbol':'1.2-2' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

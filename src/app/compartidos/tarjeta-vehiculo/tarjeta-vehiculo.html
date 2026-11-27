@@ -1,0 +1,32 @@
+<div class="card h-100 shadow-sm">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+      <span class="badge bg-secondary">{{ vehiculo.categoria }}</span>
+      @if (vehiculo.unidadesDisponibles > 0) {
+        <span class="badge bg-success">Disponible ({{ vehiculo.unidadesDisponibles }})</span>
+      } @else {
+        <span class="badge bg-danger">Agotado</span>
+      }
+    </div>
+
+    <h5 class="card-title mb-1">
+      {{ vehiculo.marca | titlecase }} {{ vehiculo.modelo | titlecase }}
+    </h5>
+    <div class="text-muted small mb-3">Placa: <strong>{{ vehiculo.placa }}</strong></div>
+
+    <div class="mt-auto">
+      <div class="fs-5 fw-bold text-primary mb-3">
+        {{ vehiculo.precioDia | currency:'BOB ':'symbol':'1.2-2' }}
+        <span class="fs-6 fw-normal text-muted">/ día</span>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary w-100"
+        [disabled]="vehiculo.unidadesDisponibles <= 0"
+        (click)="emitirAlquiler()">
+        Alquilar
+      </button>
+    </div>
+  </div>
+</div>

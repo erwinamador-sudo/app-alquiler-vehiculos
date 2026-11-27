@@ -1,0 +1,83 @@
+<div class="py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Registrar alquiler</h2>
+    <a routerLink="/vehiculos" class="btn btn-outline-secondary btn-sm">Volver a flota</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      @if (errorMsg) {
+        <div class="alert alert-danger">{{ errorMsg }}</div>
+      }
+
+      <form (ngSubmit)="guardar()" #f="ngForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Nombre del cliente *</label>
+          <input
+            type="text"
+            class="form-control"
+            name="cliente"
+            [(ngModel)]="cliente"
+            required
+            minlength="3"
+            #clienteCtrl="ngModel"
+            placeholder="Ej. Carlos Mamani" />
+          @if (clienteCtrl.touched && clienteCtrl.invalid) {
+            <div class="text-danger small mt-1">
+              Ingresa el nombre del cliente (mínimo 3 caracteres).
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Vehículo *</label>
+          <select
+            class="form-select"
+            name="vehiculoId"
+            [(ngModel)]="vehiculoIdSeleccionado"
+            required>
+            <option [ngValue]="0" disabled>Selecciona un vehículo</option>
+            @for (v of vehiculos; track v.id) {
+              <option [ngValue]="v.id" [disabled]="v.unidadesDisponibles <= 0">
+                {{ v.marca | titlecase }} {{ v.modelo | titlecase }} — {{ v.placa }} (Disp: {{ v.unidadesDisponibles }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Cantidad de días *</label>
+            <input
+              type="number"
+              class="form-control"
+              name="dias"
+              [(ngModel)]="dias"
+              min="1"
+              required />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Unidades *</label>
+            <input
+              type="number"
+              class="form-control"
+              name="unidades"
+              [(ngModel)]="unidades"
+              min="1"
+              [max]="vehiculoSeleccionado?.unidadesDisponibles ?? 1"
+              required />
+          </div>
+        </div>
+
+        <div class="alert alert-info py-2">
+          Total estimado: <strong>{{ totalCalculado | currency:'BOB ':'symbol':'1.2-2' }}</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Guardar alquiler' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
